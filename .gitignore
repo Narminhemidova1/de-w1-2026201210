@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 sales_*.csv
+
+sales.jsonl
+sales_*.parquet
