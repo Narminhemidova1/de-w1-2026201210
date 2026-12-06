@@ -19,7 +19,9 @@ The dataset was generated using `gen_w1.py` with the numeric student ID `2026201
 - Categories: 6
 - Stores: 4
 - Total category-store combinations: 24
-- Original CSV size: 42,734,445 bytes
+- Original CSV size: 42,734,445 bytes (42.73 MB)
+
+The store field contains values such as `"Bakı, Nərimanov"`. Since this field contains a comma, the CSV writer stores it inside double quotes. The CSV parser recognizes the quoted value as one field, so the comma does not shift the following columns.
 
 ## 3. CSV Processing
 
@@ -35,16 +37,20 @@ Results:
 
 The `Decimal` type was used for accurate monetary aggregation.
 
+The 2,908 normalized values represent approximately 0.296% of the dataset. They contained comma decimal separators, which were replaced with dots before numeric conversion.
+
+No rows were discarded. All 981,990 rows were included in the processing, and normalization allowed all monetary values to be included in the aggregation.
+
 ## 4. File Format Conversion
 
 The dataset was converted into JSON Lines and two Parquet formats.
 
-| Format | File size (bytes) |
-|---|---:|
-| CSV | 42,734,445 |
-| JSON Lines | 91,337,697 |
-| Parquet Snappy | 7,897,780 |
-| Parquet Zstd | 4,865,635 |
+| Format | File size (bytes) | File size (MB) |
+|---|---:|---:|
+| CSV | 42,734,445 | 42.73 |
+| JSON Lines | 91,337,697 | 91.34 |
+| Parquet Snappy | 7,897,780 | 7.90 |
+| Parquet Zstd | 4,865,635 | 4.87 |
 
 Zstd produced the smallest file among the tested formats.
 
